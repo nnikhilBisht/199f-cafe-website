@@ -26,7 +26,7 @@
 | --- | --- |
 | `index.html` | Home page. Plain HTML with all content in the markup, so every section is readable without JavaScript. |
 | `menu.html` | Full menu. A prebuilt React 19 bundle renders the 58 dishes into `#root`; plain scripts add the basket, filters, search, cover and photos around it. |
-| `404.html` | Not-found page. GitHub Pages serves it for any missing URL at any depth, so its links are root-relative (`/199f-cafe/...`). |
+| `404.html` | Not-found page. GitHub Pages serves it for any missing URL at any depth, so its links are root-relative (`/199f-cafe-website/...`). |
 | `robots.txt`, `sitemap.xml` | Search engine files (2 URLs). |
 
 ## Shared core: `assets/cafe.js`
