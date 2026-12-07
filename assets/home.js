@@ -34,7 +34,7 @@
   /* ---------- Flowing ribbons (canvas) ----------
      Several translucent bands, each made of many fine strands, curve across the canvas and
      slowly twist (the strands cross where a band turns over). Drawn additively in blue-grey,
-     silver, violet and lavender, like the ribbons behind the NYX hero. */
+     silver, violet and lavender, echoing the site's visual palette. */
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function Ribbons(canvas, preset) {
     var ctx = canvas.getContext("2d");
@@ -354,7 +354,7 @@
     evs.forEach(function (n) { window.addEventListener(n, hurry, { passive: true }); });
   })();
 
-  /* ---------- Hero: the two title lines drift apart as you scroll (as on NYX) ---------- */
+  /* ---------- Hero: the two title lines drift apart as you scroll ---------- */
   $$(".hero [data-drift]").forEach(function (el) {
     var d = +el.getAttribute("data-drift");
     gsap.to(el, { x: function () { return d * window.innerWidth * 0.3; }, ease: "none",
