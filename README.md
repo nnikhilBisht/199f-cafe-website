@@ -4,7 +4,7 @@
 
 **199°F Cafe, Solan — a modern cafe website featuring an interactive menu, food gallery, ordering requests and table reservations.**
 
-### [Visit the website →](https://nnikhilbisht.github.io/199f-cafe/)
+### [Visit the website →](https://nnikhilbisht.github.io/199f-cafe-website/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)
@@ -12,7 +12,7 @@
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![GSAP](https://img.shields.io/badge/GSAP-3.12-88ce02?logo=greensock&logoColor=white)
 ![Lenis](https://img.shields.io/badge/Lenis-1.1-8079ff)
-[![Site checks](https://github.com/nnikhilBisht/199f-cafe/actions/workflows/site-checks.yml/badge.svg)](https://github.com/nnikhilBisht/199f-cafe/actions/workflows/site-checks.yml)
+[![Site checks](https://github.com/nnikhilBisht/199f-cafe-website/actions/workflows/site-checks.yml/badge.svg)](https://github.com/nnikhilBisht/199f-cafe-website/actions/workflows/site-checks.yml)
 
 </div>
 
@@ -71,7 +71,7 @@
 ## Project structure
 
 ```
-199f-cafe/
+199f-cafe-website/
 ├── index.html        Home page
 ├── menu.html         Full menu
 ├── 404.html          Page not found
@@ -84,13 +84,13 @@
 
 ## Run locally
 
-The site is served under `/199f-cafe/`, as on GitHub Pages. From the folder that contains the repository:
+The site is served under `/199f-cafe-website/`, as on GitHub Pages. From the folder that contains the repository:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/199f-cafe/
+Then open http://localhost:8000/199f-cafe-website/
 
 ## Licence
 
