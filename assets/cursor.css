@@ -1,0 +1,30 @@
+/* Custom cursor (see cursor.js), measured from nyx.today:
+   ring 38 px with a 1.5 px violet border, dot 6 px; hover 60 px ring with a 14 % fill and the
+   border at 55 %, dot 4 px; press 30 px (50 px while hovering), dot 9 px; 0.28 s ease. */
+.cursor { display: none !important; } /* an older cursor element, no longer used */
+
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+html.has-cursor textarea,
+html.has-cursor [contenteditable="true"] { cursor: text !important; }
+
+.cursor-dot, .cursor-ring {
+  --cursor: #8079ff;
+  position: fixed; left: 0; top: 0; z-index: 99999; pointer-events: none; opacity: 0;
+  border-radius: 50%; will-change: transform, width, height;
+  transition: width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+.cursor-ring { width: 38px; height: 38px; border: 1.5px solid var(--cursor); background: transparent; }
+.cursor-dot { width: 6px; height: 6px; background: var(--cursor); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 18px -4px var(--cursor); }
+.cursor-ring.is-on, .cursor-dot.is-on { opacity: 1; }
+
+.cursor-ring.is-hover { width: 60px; height: 60px; background: rgba(128, 121, 255, 0.14); border-color: rgba(128, 121, 255, 0.55); }
+.cursor-dot.is-hover { width: 4px; height: 4px; opacity: 0.85; }
+.cursor-ring.is-press { width: 30px; height: 30px; }
+.cursor-ring.is-hover.is-press { width: 50px; height: 50px; }
+.cursor-dot.is-press { width: 9px; height: 9px; }
+.cursor-ring.is-field, .cursor-dot.is-field { opacity: 0; }
+
+html.cursor-still .cursor-dot, html.cursor-still .cursor-ring { transition: opacity 0.2s; }
+@media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none !important; } }

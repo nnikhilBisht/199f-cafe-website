@@ -1,0 +1,121 @@
+/* 199°F Cafe, menu page: brings the menu into the home page's design system, taken from
+   nyx.today (pure black, charcoal cards, violet #8079ff, lavender, violet-to-coral gradient
+   on accent words, purple gradient pill buttons, Montserrat + Instrument Serif).
+   Loaded last on menu.html, so it only overrides colours, type and a few details. */
+
+:root {
+  --plum: #000;
+  --plum-raised: #111;
+  --plum-deep: #000;
+  --milk: #f7f6f1;
+  --milk-soft: #e3e0d4;
+  --milk-faint: rgba(247, 246, 241, 0.56);
+  --brass: #8079ff;
+  --brass-line: rgba(128, 121, 255, 0.3);
+  --rose: #a98aed;
+  --display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --nyx-accent: #8079ff;
+  --nyx-grad-text: linear-gradient(100deg, #8079ff 10%, #ff8a5b 50%, #8079ff 90%);
+  --nyx-grad-btn: linear-gradient(135deg, #8984ff 0%, #8079ff 50%, #4b1ed3 100%);
+  --nyx-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px -10px #8079ff, inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --nyx-line: #3a3a35;
+}
+html, body { background: #000; }
+body { font-family: var(--body); -webkit-font-smoothing: antialiased; letter-spacing: 0; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
+::selection { background: #8079ff; color: #fff; }
+:focus-visible { outline-color: #8079ff !important; }
+
+/* gradient accent text, as on the home page */
+.cf-cover-title, .menu-category h2, .wordmark-cafe {
+  background: var(--nyx-grad-text) !important; -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important; -webkit-text-fill-color: transparent !important; padding-right: 0.06em;
+}
+
+/* Header: same wordmark and dark glass bar as the home page */
+.site-header { background: rgba(0, 0, 0, 0.78) !important; -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); border-bottom: 1px solid rgba(247, 246, 241, 0.1); box-shadow: none !important; }
+.wordmark-name { margin-left: 0.5em; font: 600 1.12rem/1 var(--display) !important; letter-spacing: -0.035em !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #f7f6f1 !important; -webkit-text-fill-color: #f7f6f1 !important; text-shadow: none !important; filter: none !important; animation: none !important; }
+.wordmark-cafe { margin: 0 0 0 0.25em !important; font: 400 1.26rem/1 var(--serif) !important; font-style: italic !important; text-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important; }
+.wordmark-text { display: inline-flex !important; align-items: baseline; flex-direction: row !important; }
+.site-nav a { font-family: var(--body); font-weight: 500; font-size: 0.875rem; letter-spacing: 0; color: #e3e0d4; }
+.site-nav a:not(.header-call):not(.button) { position: relative; }
+.site-nav a:not(.header-call):not(.button)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, #8079ff, #ef85ad); transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.site-nav a:not(.header-call):not(.button):hover::after { transform: scaleX(1); transform-origin: left; }
+.site-nav .header-call { background: var(--nyx-grad-btn) !important; color: #fff !important; box-shadow: var(--nyx-shadow-btn); min-height: 38px !important; font-weight: 500 !important; transition: box-shadow .35s cubic-bezier(.2,.8,.2,1) !important; }
+.site-nav .header-call:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 34px -10px #8079ff, 0 0 0 4px rgba(128, 121, 255, 0.16) !important; }
+
+/* Buttons: NYX pills with the purple gradient */
+.button { font-family: var(--body) !important; font-weight: 500 !important; letter-spacing: 0 !important; transition: box-shadow .35s cubic-bezier(.2,.8,.2,1), border-color .28s, background-color .28s, transform .28s !important; }
+.button:active { transform: scale(0.97); }
+.button-primary { background: var(--nyx-grad-btn) !important; color: #fff !important; box-shadow: var(--nyx-shadow-btn); border: 0 !important; }
+.button-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 34px -10px #8079ff, 0 0 0 4px rgba(128, 121, 255, 0.16) !important; }
+.button-quiet { border: 1px solid var(--nyx-line) !important; color: #f7f6f1 !important; background: rgba(247, 246, 241, 0.02) !important; }
+.button-quiet:hover { border-color: #8079ff !important; background: rgba(128, 121, 255, 0.1) !important; }
+
+/* Cover */
+.menu-hero { background: radial-gradient(60% 50% at 30% 30%, rgba(72, 60, 190, 0.22), transparent 70%), #000 !important; }
+.cf-cover-title { font: 400 clamp(5rem, 12vw, 9rem)/0.9 var(--serif) !important; font-style: italic !important; letter-spacing: -0.02em !important; }
+.cf-cover-kicker { font-family: var(--body) !important; font-weight: 500; letter-spacing: 0.18em !important; color: rgba(247, 246, 241, 0.55) !important; }
+.cf-deck-card { border-radius: 14px !important; }
+.cf-deck-card figcaption { font: 400 1.5rem/1 var(--serif) !important; font-style: italic !important; }
+.cf-row-name { font-family: var(--body) !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.cf-row-num { font-family: var(--serif) !important; font-style: italic; color: #8079ff !important; }
+.menu-hero-band, .topi-band, .hills-band { height: 1px !important; min-height: 0 !important; background: linear-gradient(90deg, transparent, rgba(128, 121, 255, 0.7), rgba(239, 133, 173, 0.5), transparent) !important; border: 0 !important; overflow: hidden; }
+.menu-hero-band *, .topi-band *, .hills-band * { display: none !important; }
+
+/* Category headings: serif italic with the gradient, like the home page */
+.menu-category h2 { font: 400 clamp(2.8rem, 5vw, 4.4rem)/0.95 var(--serif) !important; font-style: italic !important; letter-spacing: -0.01em !important; justify-self: start; }
+.category-note { color: #e3e0d4 !important; }
+.dish-section-title { font: 500 0.75rem/1 var(--body) !important; letter-spacing: 0.18em !important; text-transform: uppercase; color: rgba(247, 246, 241, 0.55) !important; }
+.dish-section-title::after { background: rgba(247, 246, 241, 0.1) !important; }
+.dish-name { font-family: var(--body) !important; font-weight: 600 !important; letter-spacing: -0.01em; }
+.dish-price { font-family: var(--body) !important; font-weight: 600 !important; color: #e4e6ff !important; font-variant-numeric: tabular-nums; }
+.dish-row:hover .dish-price { color: #8079ff !important; }
+.dish-description { color: #8a8a82 !important; }
+.dish-row { border-color: rgba(247, 246, 241, 0.1) !important; }
+
+/* Category bar, chips and filters */
+.category-bar { background: rgba(0, 0, 0, 0.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(247, 246, 241, 0.1) !important; }
+.chip, .price-filter { font-family: var(--body) !important; font-weight: 500 !important; border-color: var(--nyx-line) !important; transition: border-color .28s, background-color .28s, color .28s !important; }
+.chip:hover, .price-filter:hover { border-color: #8079ff !important; }
+.chip.is-active, .price-filter[aria-pressed="true"], .price-filter.is-active { background: var(--nyx-grad-btn) !important; color: #fff !important; border-color: transparent !important; box-shadow: var(--nyx-shadow-btn); }
+.chip-indicator { background: linear-gradient(90deg, #8079ff, #ef85ad) !important; }
+
+/* Photo frames: NYX radii and the same light grade as the home page */
+.category-art, .category-dish-photo { border-radius: 14px !important; }
+.photo-card { border-radius: 14px !important; }
+.category-art img, .category-dish-photo img, .photo-card img { filter: contrast(1.06) saturate(0.97) brightness(0.97); }
+
+/* Footer */
+.footer { background: #000 !important; border-top: 1px solid rgba(247, 246, 241, 0.1); }
+/* one neutral charcoal for every category instead of per-category tints */
+.menu-category { --cat: #0a0a0a !important; }
+
+/* Leftover warm tints from the original menu build, switched to the violet system */
+.menu-page { --wash: #06051a !important; }
+.frame-inner { stroke: rgba(128, 121, 255, 0.45) !important; }
+.cf-glow { background: radial-gradient(circle, rgba(128, 121, 255, 0.1), transparent 65%) !important; }
+.logo-badge { box-shadow: 0 0 0 2px rgba(128, 121, 255, 0.55) !important; }
+.category-dish-photo { box-shadow: 0 0 0 8px rgba(247, 246, 241, 0.06), 0 0 0 9px rgba(128, 121, 255, 0.55), 0 40px 70px -30px rgba(0, 0, 0, 0.75) !important; }
+.hero-photo-main, .building-photo img, .book-photo img, .map-frame { box-shadow: 0 0 0 1px rgba(128, 121, 255, 0.3), 0 0 0 10px rgba(128, 121, 255, 0.06), 0 50px 90px -40px #000 !important; }
+.cf-row { border-bottom-color: rgba(247, 246, 241, 0.1) !important; }
+.cf-row-leader { border-bottom-color: rgba(128, 121, 255, 0.35) !important; }
+.has-rail .menu-stage { background: radial-gradient(ellipse 65% 55% at 50% 60%, rgba(72, 60, 190, 0.1), transparent 70%), #000 !important; }
+.dish-badge { border-color: rgba(128, 121, 255, 0.55) !important; background: rgba(128, 121, 255, 0.14) !important; color: #e4e6ff !important; }
+.cf-basket-btn { background: var(--nyx-grad-btn) !important; color: #fff !important; box-shadow: 0 20px 40px -14px #000, var(--nyx-shadow-btn), 0 0 0 6px rgba(128, 121, 255, 0.16) !important; }
+.cf-basket-btn:hover { box-shadow: 0 20px 40px -14px #000, 0 14px 34px -10px #8079ff, 0 0 0 6px rgba(128, 121, 255, 0.24) !important; }
+.cf-step { background: var(--nyx-grad-btn) !important; color: #fff !important; box-shadow: 0 8px 18px -10px #8079ff !important; }
+.cf-order-type input:checked + span { border-color: #8079ff !important; background: rgba(128, 121, 255, 0.14) !important; }
+.cf-toast-view:hover, .site-nav a[href="./#book"]:hover { border-color: #8079ff !important; background: rgba(128, 121, 255, 0.1) !important; }
+.book-card::after { border-color: rgba(128, 121, 255, 0.16) !important; }
+.book-form input:focus, .book-form select:focus, .book-form textarea:focus, .input-prefix:focus-within { border-color: #8079ff !important; box-shadow: 0 0 0 4px rgba(128, 121, 255, 0.18) !important; }
+.seat-options input:checked + span, .stepper button:hover { background: var(--nyx-grad-btn) !important; border-color: transparent !important; color: #fff !important; }
+.skip-link { background: #8079ff !important; color: #fff !important; }
+.text-link, .menu-note a, .art-note a, .visit-details a, .credits a { color: #a6a1ff !important; }
+
+/* plain-type name in place of the old badge (menu page) */
+.menu-card-wordmark { width: auto !important; height: auto !important; margin: 0 auto 0.4rem !important; border-radius: 0 !important; box-shadow: none !important; color: var(--cream, #f7f6f1); font: 600 1.25rem/1 "Montserrat", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+.footer-wordmark { margin: 0 0 0.6rem; color: #f7f6f1; font: 600 1.7rem/1 "Montserrat", sans-serif; letter-spacing: -0.04em; }
+.footer-wordmark em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: 0; background: linear-gradient(100deg, #8079ff 10%, #ff8a5b 50%, #8079ff 90%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }

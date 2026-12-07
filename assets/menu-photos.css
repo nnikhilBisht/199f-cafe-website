@@ -1,0 +1,12 @@
+/* Menu page: real dish photos in place of the drawn dish art */
+.category-art .dish-art{visibility:hidden;position:absolute}
+.category-art{overflow:visible}
+.category-dish-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 8px rgba(247,239,232,.1),0 0 0 9px rgba(209,169,96,.55),0 40px 70px -30px rgba(0,0,0,.75);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.category-art:hover .category-dish-photo{transform:scale(1.05) rotate(-4deg)}
+.category-dish-photo.is-in{animation:dish-in 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dish-in{from{opacity:0;transform:scale(.7) rotate(-40deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.category-dish-photo.is-in{animation:none}}
+.category-photo-credit{position:absolute;left:0;right:0;bottom:-1.6rem;margin:0;color:rgba(247,239,232,.45);font-size:.72rem;text-align:center}
+/* the credit follows the photo box: a zero-height line, so nothing below moves */
+.category-art + .category-photo-credit{position:relative;left:auto;right:auto;bottom:auto;top:.45rem;height:0;overflow:visible;width:min(100%,360px);line-height:1.6}
+@media (max-width:899px){.category-art + .category-photo-credit{width:min(70%,260px)}}

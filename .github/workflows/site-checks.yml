@@ -1,0 +1,28 @@
+name: Site checks
+
+# Lightweight checks for the static site: JavaScript syntax, menu data and prices,
+# unique ids, alt text, and that every local link, image and script path exists.
+# GitHub Pages still deploys from the main branch on its own.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript syntax
+        run: ./scripts/check_js.sh
+      - name: Content, links and assets
+        run: python3 scripts/check_site.py

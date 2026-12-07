@@ -1,0 +1,64 @@
+/* 199°F Cafe: touch and legibility layer, loaded last on both pages.
+   On touch screens every control gets a tap target of at least 44 × 44 px (Apple and
+   Material guidance), without changing the layout or the look on desktop:
+   - text links get a taller hit area with a matching negative margin, so nothing moves;
+   - the "+" buttons keep their small circle but sit in a 44 px transparent button;
+   - pills, fields and steppers grow to 44 px.
+   Small uppercase labels are raised to at least 12 px on tablets and phones. */
+
+@media (pointer: coarse) {
+  /* ---- text links: bigger hit area, same layout ---- */
+  .site-header .brand, .wordmark,
+  .hero-actions .link, .reviews-foot .link, .sig-price a,
+  .footer-col a, .footer-nav a, .cf-contents-book, .credits summary {
+    display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px;
+  }
+  .credits summary { display: flex; }
+
+  /* ---- "+" add buttons in menu rows and cards: 44 px button, 32 px circle ---- */
+  .item .add-dish, .dish-row .add-dish, .sig-price .add-dish {
+    position: relative; isolation: isolate; width: 44px; height: 44px; margin: -6px;
+    border: 0; background: transparent; box-shadow: none;
+  }
+  .item .add-dish::before, .dish-row .add-dish::before, .sig-price .add-dish::before {
+    content: ""; position: absolute; inset: 6px; z-index: -1; border-radius: 50%;
+    border: 1px solid rgba(128, 121, 255, 0.55); background: rgba(128, 121, 255, 0.08);
+    transition: background .25s, border-color .25s, box-shadow .3s;
+  }
+  .item .add-dish:hover, .dish-row .add-dish:hover, .sig-price .add-dish:hover { background: transparent; box-shadow: none; }
+  .item .add-dish:hover::before, .dish-row .add-dish:hover::before, .sig-price .add-dish:hover::before {
+    background: var(--o-grad); border-color: transparent; box-shadow: var(--o-shadow);
+  }
+  /* the − n + stepper that replaces "+" once a dish is in the order */
+  .item .cf-step, .dish-row .cf-step, .sig-price .cf-step { height: 44px; margin-block: -6px; }
+  .cf-step button { width: 44px; }
+  /* "+" on the 3D showcase photos */
+  .sc-add .add-dish, .sc-add .cf-step { width: 44px; height: 44px; }
+  .sc-add .cf-step { width: auto; }
+  .sc-add .cf-step button { width: 40px; }
+
+  /* ---- order drawer quantity buttons ---- */
+  .cf-qty button { width: 44px; height: 44px; }
+
+  /* ---- pills, tabs, fields, steppers ---- */
+  .btn, .tab, .chip, .price-filter button, .menu-search input,
+  .field input, .field select, .field textarea { min-height: 44px; }
+  .stepper button { width: 44px; height: 44px; }
+  .seat-options span { min-height: 44px; }
+}
+
+/* menu page header on tablets (the desktop links show above 760 px) */
+@media (pointer: coarse) and (min-width: 761px) {
+  .site-nav a:not(.header-call):not(.button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; margin-block: -11px; }
+  .site-nav a:not(.header-call):not(.button)::after { bottom: 7px; }
+  .site-nav .header-call { min-height: 44px !important; }
+}
+
+/* ---- legibility: no text below 12 px on tablets and phones ---- */
+@media (max-width: 1080px), (pointer: coarse) {
+  .sc-kind, .tab sup, .sig-top span, .sig-quote small, .menu-group h4,
+  .room-quote figcaption, .lead-quote figcaption, .photo-credit, .map figcaption,
+  .visit dt, .book-card-head p, .route p small,
+  .field label, .field legend, .field-label, .field .optional,
+  .footer-col h3, .category-photo-credit, .dish-badge { font-size: 12px; }
+}
